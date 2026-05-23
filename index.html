@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>駆動方式別 サーキットセッティング方針</title>
+<style>
+:root {
+  --bg: #f5f3ee;
+  --paper: #ffffff;
+  --ink: #1a1a1a;
+  --ink-dim: #555;
+  --ink-faint: #888;
+  --rule: #d8d3c8;
+  --rule-strong: #1a1a1a;
+  --accent: #c8102e;
+  --accent-dim: #8a0b20;
+  --hl: #fff8d0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 15px;
+  line-height: 1.65;
+  padding: 40px 20px;
+}
+
+.sheet {
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--paper);
+  padding: 56px 64px;
+  border: 1px solid var(--rule);
+  position: relative;
+}
+
+@media (max-width: 600px) {
+  body { padding: 16px 8px; }
+  .sheet { padding: 32px 24px; }
+}
+
+.header {
+  border-bottom: 3px double var(--rule-strong);
+  padding-bottom: 20px;
+  margin-bottom: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.header-title h1 {
+  font-family: 'Helvetica Neue', 'Arial Narrow', sans-serif;
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.header-title .subtitle {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-top: 6px;
+}
+
+.header-meta {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  text-align: right;
+  color: var(--ink-dim);
+  letter-spacing: 0.05em;
+}
+
+.header-meta .doc-id {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+section {
+  margin-bottom: 36px;
+}
+
+h2 {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+
+h3 {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin-bottom: 10px;
+}
+
+.intro p:first-of-type::first-letter {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-weight: 900;
+  font-size: 48px;
+  float: left;
+  line-height: 0.9;
+  padding-right: 8px;
+  padding-top: 4px;
+  color: var(--accent);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 13px;
+  margin: 12px 0 8px;
+}
+
+th {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 8px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th.num, td.num {
+  text-align: center;
+  font-family: 'Courier New', monospace;
+}
+
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+tr:last-child td { border-bottom: 2px solid var(--rule-strong); }
+
+td.label {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  background: #faf8f3;
+  border-right: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+td .arrow {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+
+.deg {
+  color: var(--ink-dim);
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -8px;
+  padding: 0 8px;
+}
+
+.principle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.principle-card {
+  border-left: 3px solid var(--accent);
+  padding: 8px 14px;
+  background: #faf8f3;
+}
+
+.principle-card .key {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-dim);
+  margin-bottom: 4px;
+}
+
+.principle-card .body {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.detail-block {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+
+.detail-block:last-child { border-bottom: none; }
+
+.detail-tag {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-weight: 900;
+  font-size: 32px;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  line-height: 1;
+  border-right: 2px solid var(--ink);
+  padding-right: 18px;
+  text-align: right;
+}
+
+.detail-body .enemy {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+}
+
+.detail-body .enemy strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.detail-body p {
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.callout {
+  background: #faf8f3;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--ink);
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.callout .ctitle {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 6px;
+}
+
+.mnemonic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 14px 0;
+}
+
+@media (max-width: 500px) {
+  .mnemonic { grid-template-columns: 1fr; }
+  .detail-block { grid-template-columns: 1fr; gap: 6px; }
+  .detail-tag { border-right: none; border-bottom: 2px solid var(--ink); padding-right: 0; padding-bottom: 6px; text-align: left; }
+}
+
+.mnemonic-card {
+  border: 1px solid var(--rule);
+  padding: 14px 16px;
+  background: var(--paper);
+}
+
+.mnemonic-card .mtitle {
+  font-family: 'Helvetica Neue', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.mnemonic-card .mbody {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+.mnemonic-card .mbody mark {
+  background: var(--hl);
+  padding: 0 3px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  color: var(--ink-faint);
+  display: flex;
+  justify-content: space-between;
+  letter-spacing: 0.05em;
+}
+
+.tag-up { color: var(--accent); font-weight: 700; }
+.tag-dn { color: #1e6fd9; font-weight: 700; }
+.tag-eq { color: var(--ink-dim); }
+
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="header">
+  <div class="header-title">
+    <h1>Drivetrain × Setup<br>Quick Reference</h1>
+    <div class="subtitle">駆動方式別 サーキットセッティング方針</div>
+  </div>
+  <div class="header-meta">
+    <div>TECHNICAL NOTE</div>
+    <div class="doc-id">DOC-CHASSIS-001</div>
+    <div>REV. 1.0</div>
+  </div>
+</header>
+
+<section class="intro">
+  <h2>基本原則</h2>
+  <p>駆動方式ごとに「車が勝手に出したがる悪い挙動」が違う。サーキットセッティングの本質は、その悪い挙動を打ち消す方向にバランスを振ること。速さは個別パーツの強化ではなく、車の構造的弱点を理解した上での前後バランス調整から生まれる。</p>
+
+  <div class="principle-grid">
+    <div class="principle-card">
+      <div class="key">FF</div>
+      <div class="body">敵はアンダーステア。リアを固めて意図的に流す。</div>
+    </div>
+    <div class="principle-card">
+      <div class="key">FR</div>
+      <div class="body">敵はパワーオンオーバー。リアを安定させて駆動を地に。</div>
+    </div>
+    <div class="principle-card">
+      <div class="key">MR</div>
+      <div class="body">敵は限界の断崖。リアを支えてフロントは過敏にしない。</div>
+    </div>
+    <div class="principle-card">
+      <div class="key">RR</div>
+      <div class="body">敵はリフトオフオーバー。リアを徹底安定、フロント鈍め。</div>
+    </div>
+    <div class="principle-card">
+      <div class="key">AWD</div>
+      <div class="body">敵はアンダーと車重。システム特性で方針が分岐。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>方針一覧表</h2>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>駆動</th>
+        <th class="num">絶対バネ</th>
+        <th class="num">ロール配分</th>
+        <th class="num">Fトー</th>
+        <th class="num">Rトー</th>
+        <th class="num">Fキャン</th>
+        <th class="num">Rキャン</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="label">FF</td>
+        <td class="num"><span class="tag-up">F &lt; R</span></td>
+        <td class="num"><span class="tag-up">F &lt; R</span></td>
+        <td class="num">微アウト</td>
+        <td class="num">≒0〜微アウト</td>
+        <td class="num">深 <span class="deg">-3.0°</span></td>
+        <td class="num">浅 <span class="deg">-1.5°</span></td>
+      </tr>
+      <tr>
+        <td class="label">FR</td>
+        <td class="num"><span class="tag-dn">F ≧ R</span></td>
+        <td class="num"><span class="tag-dn">F ≧ R</span></td>
+        <td class="num">微アウト</td>
+        <td class="num">軽イン</td>
+        <td class="num">中 <span class="deg">-2.5°</span></td>
+        <td class="num">中 <span class="deg">-2.0°</span></td>
+      </tr>
+      <tr>
+        <td class="label">MR</td>
+        <td class="num"><span class="tag-up">F ≦ R</span></td>
+        <td class="num"><span class="tag-up">F &lt; R</span></td>
+        <td class="num">微アウト</td>
+        <td class="num">イン</td>
+        <td class="num">中 <span class="deg">-2.5°</span></td>
+        <td class="num">中〜深 <span class="deg">-2.5°</span></td>
+      </tr>
+      <tr>
+        <td class="label">RR</td>
+        <td class="num"><span class="tag-up">F &lt; R</span></td>
+        <td class="num"><span class="tag-dn">F &gt; R</span></td>
+        <td class="num">≒0〜微イン</td>
+        <td class="num">イン強め</td>
+        <td class="num">中 <span class="deg">-2.5°</span></td>
+        <td class="num">深 <span class="deg">-2.5°</span></td>
+      </tr>
+      <tr>
+        <td class="label">AWD</td>
+        <td class="num tag-eq">車次第</td>
+        <td class="num tag-eq">車次第</td>
+        <td class="num">微アウト</td>
+        <td class="num">軽イン</td>
+        <td class="num">深 <span class="deg">-3.0°</span></td>
+        <td class="num">中 <span class="deg">-2.0°</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mnemonic">
+    <div class="mnemonic-card">
+      <div class="mtitle">トーの覚え方</div>
+      <div class="mbody"><mark>曲げたい側はアウト</mark>、<mark>安定させたい側はイン</mark>。FFはF=曲げる/R=流す、FR/MR/RRはR=トラクション or 重量支持なのでRトーイン。</div>
+    </div>
+    <div class="mnemonic-card">
+      <div class="mtitle">キャンバーの覚え方</div>
+      <div class="mbody"><mark>仕事させたい側は深く</mark>、<mark>グリップを残したい側は浅く</mark>。駆動輪+重量負担が大きい側ほど深く入れる。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>駆動方式別 解説</h2>
+
+  <div class="detail-block">
+    <div class="detail-tag">FF</div>
+    <div class="detail-body">
+      <div class="enemy">主敵 ／ <strong>アンダーステア・内輪空転</strong></div>
+      <p>フロントタイヤが駆動・操舵・荷重支持を全部やるため、コーナーでフロントが先に音を上げる。対策はリアを意図的に流れやすくし、フロントタイヤを最大限使い切ること。スプリングとロール剛性を共にリア強めに振り、フロントキャンバーを深めに、リアトーをゼロ寄り〜微アウトに。LSD(トルセン/機械式)はほぼ必須で、これがないと内輪空転で話にならない。Civicの定番方針。</p>
+    </div>
+  </div>
+
+  <div class="detail-block">
+    <div class="detail-tag">FR</div>
+    <div class="detail-body">
+      <div class="enemy">主敵 ／ <strong>パワーオンオーバーステア</strong></div>
+      <p>前後重量配分が良く素直だが、コーナー脱出でリアが流れやすい。フロントをやや固めて姿勢を作りやすくし、リアトーインで安定確保。リアキャンバーは中程度(-1.5〜-2.5°)でグリップを残す。LSDは前提で、ないとアクセルオンで内輪空転する。FFと真逆で「リアを安定させる」のが命題。</p>
+    </div>
+  </div>
+
+  <div class="detail-block">
+    <div class="detail-tag">MR</div>
+    <div class="detail-body">
+      <div class="enemy">主敵 ／ <strong>限界の断崖型破綻</strong></div>
+      <p>慣性モーメントが小さく回頭性は最初からある一方、リアの粘りが切れると一瞬でスピンモードに入る。フロントを鋭くしすぎず、リアを"より"安定方向に。リアトーインしっかり、スプリングは前後均等〜リアやや固め、ダンパーも強めで車体を地に貼り付ける。空力(リアウィング・ディフューザー)が効くため、足回りと空力をセットで考える。</p>
+    </div>
+  </div>
+
+  <div class="detail-block">
+    <div class="detail-tag">RR</div>
+    <div class="detail-body">
+      <div class="enemy">主敵 ／ <strong>リフトオフオーバーステア</strong></div>
+      <p>リア重(重量配分38:62程度)でトラクションは最強だが、コーナー進入でアクセル抜くとリアが振り子のように出る。リアを徹底的に安定方向へ、リアトーイン強め、リアダンパーの伸び側で荷重抜けを抑制。フロントは荷重不足を補うために少し柔らかめ、ネガキャンで外側タイヤを潰す。<strong>絶対バネレートはリア&gt;フロント</strong>(重量支持)だが、<strong>ロール剛性配分はフロント&gt;リア</strong>(スタビで調整)、という二層構造を意識する。911系の作法。</p>
+    </div>
+  </div>
+
+  <div class="detail-block">
+    <div class="detail-tag">4WD</div>
+    <div class="detail-body">
+      <div class="enemy">主敵 ／ <strong>アンダーステアと車重</strong></div>
+      <p>トラクションは最強だがステアリング応答が鈍く重い。基本はやや前固めでアンダーを抑え、フロントネガキャンしっかり、リアトーイン軽め。ただしAWDシステムの種類で性格が大きく変わり、一概に方針を決められない(下表参照)。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>4WD/AWD 車種別の傾向</h2>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>車</th>
+        <th>システム特性</th>
+        <th>セッティング寄り</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="label">GT-R</td>
+        <td>アテーサET-S(基本FR、必要時前へ)</td>
+        <td class="num"><span class="tag-dn">F ≧ R</span> (FRに近い)</td>
+      </tr>
+      <tr>
+        <td class="label">WRX STi</td>
+        <td>DCCD(機械的・均等寄り)</td>
+        <td class="num tag-eq">F ≈ R</td>
+      </tr>
+      <tr>
+        <td class="label">ランエボ</td>
+        <td>AYC/ACD(アンダー強い)</td>
+        <td class="num"><span class="tag-dn">F &gt; R</span> (FF的打消)</td>
+      </tr>
+      <tr>
+        <td class="label">GR Yaris</td>
+        <td>アクティブカップリング</td>
+        <td class="num"><span class="tag-dn">F ≧ R</span></td>
+      </tr>
+      <tr>
+        <td class="label">Audi quattro</td>
+        <td>前重・アンダー強</td>
+        <td class="num"><span class="tag-dn">F &gt; R</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size: 12px; color: var(--ink-dim); margin-top: 10px;">「迷ったらFRに寄せる」AWDと「迷ったらFFに寄せる」AWDがある、と覚えると整理しやすい。</p>
+</section>
+
+<section>
+  <h2>運用上の注意</h2>
+
+  <div class="callout">
+    <div class="ctitle">RR の二層構造</div>
+    絶対バネレートとロール剛性配分は別の話。911は重量がリアに乗るので物理的にリアスプリングが固い必要があるが、ロール剛性配分はスタビライザーでフロント強めに振ってアンダー方向にバランス。FFも同様の構造があり、絶対値ではフロント重量ゆえF&gt;Rになることもあるが、ロール剛性配分でR&gt;Fにする。
+  </div>
+
+  <div class="callout">
+    <div class="ctitle">表の数値の使い方</div>
+    キャンバー値は目安。実車では車種別の調整可能範囲(キャンバー側はピロアッパー等が必要なケース多)に縛られる。GT7のような走行シミュレーターではトー±0.30°、キャンバー0〜-4.0°程度のレンジで使える。最終的にはタイヤ表面の温度分布と摩耗を見て詰めるのが正解で、机上の数値で決め切るものではない。
+  </div>
+
+  <div class="callout">
+    <div class="ctitle">セッティング変更の鉄則</div>
+    複数項目を同時に変えると因果関係が見えなくなる。1項目ずつ動かして「自分の不満(曲がらない/リアが出る/縁石で跳ねる)に対して何が効くか」を体で覚えるのが、再現性のあるセッティングへの最短ルート。
+  </div>
+</section>
+
+<footer>
+  <span>© Quick Reference Sheet</span>
+  <span>For track use reference</span>
+</footer>
+
+</div>
+</body>
+</html>
